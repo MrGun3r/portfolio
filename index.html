@@ -1,350 +1,308 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio of Taha Baantar, software developer and INP-ENSEEIHT engineering student.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<title>Taha Baantar | Portfolio</title>
 </head>
 
 <body>
-    <div id="topSection"> 
-       <p> Taha Baantar </p>
-       <div id="topSectionButtons">
-          <button onclick="changePage(0)">Home</button>
-          <button onclick="changePage(1)">Engineering Course</button>
-          <button onclick="changePage(2)">International Mobility</button>
-          <button onclick="changePage(3)">Sustainability & Civic Engagement</button>
-          <button onclick="changePage(4)">Activities</button>
-          <button onclick="changePage(5)">Career Development</button>
-       </div> 
-    </div>
-    
-    <div id="info">
-       <div class="infoBox" id="home">
-        <h1>
-        Hello, I am Taha Baantar 
-       </h1> 
-       <p>
-        I am a software developer and a current INP-ENSEEIHT engineering student
-       </p>
-       
+
+<header id="topSection">
+    <p>Taha Baantar</p>
+    <nav id="topSectionButtons">
+        <button data-page="home" onclick="goTo('home')">Home</button>
+        <button data-page="about" onclick="goTo('about')">About Me</button>
+        <button data-page="projects" onclick="goTo('projects')">Projects</button>
+        <button data-page="skills" onclick="goTo('skills')">Skills</button>
+        <button data-page="experience" onclick="goTo('experience')">Experience</button>
+        <button data-page="contact" onclick="goTo('contact')">Contact</button>
+    </nav>
+</header>
+
+<main id="info">
+
+    <!-- HOME -->
+    <section class="infoBox" id="page-home">
+        <h1>Hello, I am Taha Baantar</h1>
+        <p>I am a software developer and a current INP-ENSEEIHT engineering student</p>
+
         <div id="socials">
-        
-        <a href="https://www.linkedin.com/in/taha-baantar" class="socials_button" id="linkedin">
-          <img src="assets/logo/linkedin-svgrepo-com.png">
-        </a>
-        <a href="https://github.com/mrgun3r" class="socials_button" id="linkedin">
-          <img src="assets/logo/github-mark.png">
-        </a>
-        <a href="mailto:xxxbaantartahaxxx@gmail.com" class="socials_button" id="linkedin">
-          <img src="assets/logo/email.png">
-        </a>
-        <a href="https://www.youtube.com/@mrgunn3r904" class="socials_button" id="youtube" style="height:20px">
-          <img src="assets/logo/youtube.png">
-        </a>
+            <a href="https://www.linkedin.com/in/taha-baantar" class="socials_button" aria-label="LinkedIn">
+                <img src="assets/logo/linkedin-svgrepo-com.png" alt="">
+            </a>
+            <a href="https://github.com/mrgun3r" class="socials_button" aria-label="GitHub">
+                <img src="assets/logo/github-mark.png" alt="">
+            </a>
+            <a href="mailto:xxxbaantartahaxxx@gmail.com" class="socials_button" aria-label="Email">
+                <img src="assets/logo/email.png" alt="">
+            </a>
+            <a href="https://www.youtube.com/@mrgunn3r904" class="socials_button" id="youtube" style="height:20px" aria-label="YouTube">
+                <img src="assets/logo/youtube.png" alt="">
+            </a>
         </div>
 
         <div id="resumes">
-          <a href="CV_English.pdf">📝 My Resume-English</a>
-          <a href="CV_French.pdf">📝 My Resume-French</a>
+            <a href="CV_English.pdf">📝 My Resume-English</a>
+            <a href="CV_French.pdf">📝 My Resume-French</a>
         </div>
-        
+
         <button onclick="gotoPresentation()"><h1>🎥 Presentation Video</h1></button>
-      
+
         <div id="presentation">
-         <h1>Presentation Video</h1> 
-         <div id="presentation_video">
-           <iframe width="560" height="315" src="https://www.youtube.com/embed/baCx3tQNNsw?si=-xV3NynMrBtBvO55" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-         </div>
+            <h1>Presentation Video</h1>
+            <div id="presentation_video">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/baCx3tQNNsw?si=-xV3NynMrBtBvO55" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
         </div>
-      
-      </div>
-       
+    </section>
 
-       
+    <!-- ABOUT ME -->
+    <section class="infoBox" id="page-about">
+        <h1>About Me</h1>
 
-       <div class="infoBox" id="engineering_course">
-         <h1>
-           Engineering Course
-         </h1>
-         <p id="course_Text">
-          I am currently studying Digital Sciences (Science Du Numérique) at INP-ENSEEIHT and I have listed some subjects for each semester, This list will be updated with each passing semester.
-          </p>
-         <div id="semesters">
-          <div class ="sem" id="sem_1">
-          <h2>
-            Semester 1
-          </h2>
-          <ul>
-            <li>
-              Imperative Programming</li>
-            <li>
-              Modelisation</li>
-            <li>
-              Data Analysis</li>
-            <li>
-              Probability - Integration and applications</li>
-            <li>
-              Soft Skills - English, German, Sports</li>
-          </ul>
-          </div>
-
-          <div class ="sem" id="sem_2">
-          <h2>
-            Semester 2
-          </h2>
-          <ul>
-            <li>
-              Unavailable</li>
-          </ul>
-          </div>
-          
-          <div class ="sem" id="sem_3">
-          <h2>
-            Semester 3
-          </h2>
-          <ul>
-            <li>
-              Unavailable</li>
-          </ul>
-          </div>
-
-          <div class ="sem" id="sem_4">
-          <h2>
-            Semester 4
-          </h2>
-          <ul>
-            <li>
-              Unavailable</li>
-          </ul>
-          </div>
-
-          <div class ="sem" id="sem_5">
-          <h2>
-            Semester 5
-          </h2>
-          <ul>
-            <li>
-              Unavailable</li>
-          </ul>
-          </div>
-
-          <div class ="sem" id="sem_6">
-          <h2>
-            Semester 6
-          </h2>
-          <ul>
-            <li>
-              Unavailable</li>
-          </ul>
-          </div>
-
-          <div class ="sem" id="sem_7">
-          <h2>
-            Semester 7
-          </h2>
-          <ul>
-            <li>
-              Unavailable</li>
-          </ul>
-          </div>
-
-          <button onclick="moveSem(1)" id="sem_GoLeft">
-            <img src="assets/arrow.png">
-          </button>
-          <button onclick="moveSem(0)" id="sem_GoRight">
-            <img src="assets/arrow.png">
-          </button>
-          
-          
-         </div>     
-       </div>
-
-       <div class="infoBox" id="mobility">
-        <h1>
-           International Mobility
-        </h1>
-        <div id="mobility_text">
-          <p>
-         As a Moroccan student, I have had the privilege to experience both the Moroccan life as a high schooler as well as the French life during my engineering studies, This greatly benefited me and helped me understand the diverse world we are living in, not just culturally but also ideologically and intellectually. 
-          <p style="text-align: center;">
-          Here's some countries I visited / would love to visit for my mobility :
+        <div class="prose">
+            <p>I am a software developer and a current INP-ENSEEIHT engineering student</p>
+            <p>As a Moroccan student, I have had the privilege to experience both the Moroccan life as a high schooler as well as the French life during my engineering studies, This greatly benefited me and helped me understand the diverse world we are living in, not just culturally but also ideologically and intellectually.</p>
         </div>
+
+        <h2 class="group_title">Countries</h2>
+        <p>Here's some countries I visited / would love to visit for my mobility :</p>
         <div id="list_countries">
-
-          <div class="mobility_country" id="morocco">
-             <img src="assets/images/morocco.jpg">
-             <div class="country_info_text">
-              <h2>🇲🇦 Morocco</h2>
-             <p>
-                My home country, is a vast land of diverse culture and geographical biomes, from the mountainous region of the atlas chain to the desert that is linked to the sahara desert, Morocco is not just a land of tourism, but for me, a land of opportunities and prosperity. 
-             </p>
-             </div>
-          </div>
-
-          <div class="mobility_country" id="morocco">
-             <img src="assets/images/france.jpg">
-             <div class="country_info_text">
-              <h2>🇫🇷 France</h2>
-             <p>
-                After finishing my preparatory classes, I have decided to continue my studies in France. In my opinion, France has an excellent educational system and has brought forward many great thinkers. 
-             </p>
-             </div>
-          </div>
-
-          <div class="mobility_country" id="morocco">
-             <img src="assets/images/japan.jpg">
-             <div class="country_info_text">
-              <h2>🇯🇵 Japan</h2>
-             <p>
-                 I am very interested by the Japanese culture as well as their capabilities to produce global hardware/software products, From the video game company giant Nintendo to hardware giants like Sony and Canon. 
-             </p>
-             </div>
-          </div>
-
-          <div class="mobility_country" id="morocco">
-             <img src="assets/images/germany.jpg">
-             <div class="country_info_text">
-              <h2>🇩🇪 Germany</h2>
-             <p>
-                 Germany has always been a center of high quality engineering companies, their precision and way of developing products has always interested me and I believe I would highly benefit from going to Germany in a mobility.
-             </p>
-             </div>
-          </div>
-          
-          <h3>More to come...</h3>
-          
-        </div>
-        
-        
-       </div>
-
-       <div class="infoBox" id="civic">
-        <h1>
-           Sustainability & Civic Engagement
-        </h1>
-        <p>
-          Here are some contributions that I've made :
-        </p>
-
-        <div class="civil_info">
-          <img src="assets/images/TIPE.jpg">
-          <div>
-            <h2>TIPE Presentation about food sustainability</h2>
-            <p>For my TIPE project, I have decided to talk about a more energy friendly way to treat unprocecced food using electricity. This presentation included a simulation and an experiment of how the process worked.
-            </p>
-            <a href="TIPE SCEI.pdf">Click me for the TIPE presentation</a>
-          </div>
+            <div class="mobility_country">
+                <img src="assets/images/morocco.jpg" alt="Morocco">
+                <div class="country_info_text">
+                    <h3>🇲🇦 Morocco</h3>
+                    <p>My home country, is a vast land of diverse culture and geographical biomes, from the mountainous region of the atlas chain to the desert that is linked to the sahara desert, Morocco is not just a land of tourism, but for me, a land of opportunities and prosperity.</p>
+                </div>
+            </div>
+            <div class="mobility_country">
+                <img src="assets/images/france.jpg" alt="France">
+                <div class="country_info_text">
+                    <h3>🇫🇷 France</h3>
+                    <p>After finishing my preparatory classes, I have decided to continue my studies in France. In my opinion, France has an excellent educational system and has brought forward many great thinkers.</p>
+                </div>
+            </div>
+            <div class="mobility_country">
+                <img src="assets/images/japan.jpg" alt="Japan">
+                <div class="country_info_text">
+                    <h3>🇯🇵 Japan</h3>
+                    <p>I am very interested by the Japanese culture as well as their capabilities to produce global hardware/software products, From the video game company giant Nintendo to hardware giants like Sony and Canon.</p>
+                </div>
+            </div>
+            <div class="mobility_country">
+                <img src="assets/images/germany.jpg" alt="Germany">
+                <div class="country_info_text">
+                    <h3>🇩🇪 Germany</h3>
+                    <p>Germany has always been a center of high quality engineering companies, their precision and way of developing products has always interested me and I believe I would highly benefit from going to Germany in a mobility.</p>
+                </div>
+            </div>
+            <h3>More to come...</h3>
         </div>
 
-        <div class="civil_info">
-          <img src="assets/images/Arduino.jpg">
-          <div>
-            <h2>Member of Robotic Club</h2>
-            <p>As a member of the robotic club, We worked as a team to make arduino based projects such as a radar that can detect nearby obstacles.
-            </p>
-          </div>
-        </div>
-       </div>
-
-       <div class="infoBox" id="activities">
-        <h1>
-           Activities
-        </h1>
+        <h2 class="group_title">Interests</h2>
         <p>I like to do many sportive activities such as :</p>
-        <div class="activities_info">
-          <img src="assets/images/football.jpg">
-          <div class="activities_text">
-            <h2>Football</h2>
-            <p>Throughout my whole life, I saw football as an escape from the harsh reality, I've always enjoyed playing football since childhood and It will always be a sport that I will always play.
-            </p>
-          </div>
-        </div>
-
-        <div class="activities_info">
-          <img src="assets/images/swimming.png">
-          <div class="activities_text">
-            <h2>Swimming</h2>
-            <p>I really enjoy swimming, It's relaxing and can greatly lift up the mood for anybody, Especially when swimming in the open sea.
-            </p>
-          </div>
-        </div>
-
-        <div class="activities_info">
-          <img src="assets/images/coding.png">
-          <div class="activities_text">
-            <h2>Coding</h2>
-            <p>For me, Coding a project represents projecting an idea into reality, No matter how unrealistic or wacky the idea is, You can probably code it. And that's why I love coding.
-            </p>
-          </div>
-        </div>
-       </div>
-
-
-       <div class="infoBox" id="career-dev">
-        <h1>
-           Career Development
-        </h1>
-        <p>Here are some initiatives I have taken to improve my career:</p>
-
-        <div class="sub_career_dev">
-          <h2>MyJobGlasses Interview</h2>
-          <p>I have decided to interview a Software Engineer:</p>
-          <div class="career_info">
-            <img src="interview.png">
-            <p>
-            "Taha is genuinely interested in programming and is already able to discuss technical points. He asks questions that show he's engaged with the problem. I think he's passionate and already has some initial ideas for exploring the world of software development. I wish you all the best!" - Jean-Marc
-            </p>
-          </div>
-        </div>
-
-        <div class="sub_career_dev">
-          <h2>Coding projects</h2>
-          <p>Some of my many projects that I made which greatly help develop my knowledge in programming :</p>
-          <div class="career_info">
-            <img src="platformerEngine.png">
-            <div>
-              <h3>
-                PlatformerEngine
-              </h3>
-              <p>
-                2D Platformer game engine that is created from scratch in the C programming language, It involves several levels as well as a fully functionnal editor that allows players to design their own levels. 
-              </p>
+        <div class="interest_list">
+            <div class="activities_info">
+                <img src="assets/images/football.jpg" alt="Football">
+                <div class="activities_text">
+                    <h3>Football</h3>
+                    <p>Throughout my whole life, I saw football as an escape from the harsh reality, I've always enjoyed playing football since childhood and It will always be a sport that I will always play.</p>
+                </div>
             </div>
-          </div>
+            <div class="activities_info">
+                <img src="assets/images/swimming.png" alt="Swimming">
+                <div class="activities_text">
+                    <h3>Swimming</h3>
+                    <p>I really enjoy swimming, It's relaxing and can greatly lift up the mood for anybody, Especially when swimming in the open sea.</p>
+                </div>
+            </div>
+            <div class="activities_info">
+                <img src="assets/images/coding.png" alt="Coding">
+                <div class="activities_text">
+                    <h3>Coding</h3>
+                    <p>For me, Coding a project represents projecting an idea into reality, No matter how unrealistic or wacky the idea is, You can probably code it. And that's why I love coding.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-          <div class="career_info">
-            <img src="2dshooter.png">
-            <div>
-              <h3>
-                2DShooter
-              </h3>
-              <p>
-                A top down shooter game that randomly generates every map. It's style is reminicant to Hotline Miami with It's fast paced shooting mechanics. 
-              </p>
+    <!-- PROJECTS -->
+    <section class="infoBox" id="page-projects">
+        <h1>Projects</h1>
+
+        <h2 class="group_title">Coding projects</h2>
+        <p>Some of my many projects that I made which greatly help develop my knowledge in programming :</p>
+        <div class="project_list">
+            <div class="career_info">
+                <button class="video_thumb" data-video="1KAwxg5DPeM" aria-label="Watch the Lethal Bullet gameplay video">
+                    <img class="yt_thumb" src="https://img.youtube.com/vi/1KAwxg5DPeM/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/1KAwxg5DPeM/mqdefault.jpg'" alt="Lethal Bullet gameplay">
+                </button>
+                <div>
+                    <h3>Lethal Bullet</h3>
+                    <p>A top down shooter game made with Godot and published on Google Play.</p>
+                    <a href="https://play.google.com/store/apps/details?id=com.lethalbullet">Get it on Google Play</a>
+                </div>
             </div>
-          </div>
-          <div class="career_info">
-            <img src="pathFinding.png">
-            <div>
-              <h3>
-                pathFinding
-              </h3>
-              <p>
-                Visualisation of the path-finding A* algorithm using python and pygame.
-              </p>
+            <div class="career_info">
+                <button class="video_thumb" data-video="vGy0HK0bus0" aria-label="Watch the PlatformerEngine video">
+                    <img src="platformerEngine.png" alt="PlatformerEngine screenshot">
+                </button>
+                <div>
+                    <h3>PlatformerEngine</h3>
+                    <p>2D Platformer game engine that is created from scratch in the C programming language, It involves several levels as well as a fully functionnal editor that allows players to design their own levels.</p>
+                </div>
             </div>
-          </div>
+            <div class="career_info">
+                <img src="2dshooter.png" alt="2DShooter screenshot">
+                <div>
+                    <h3>2DShooter</h3>
+                    <p>A top down shooter game that randomly generates every map. It's style is reminicant to Hotline Miami with It's fast paced shooting mechanics.</p>
+                </div>
+            </div>
+            <div class="career_info">
+                <img src="pathFinding.png" alt="pathFinding screenshot">
+                <div>
+                    <h3>pathFinding</h3>
+                    <p>Visualisation of the path-finding A* algorithm using python and pygame.</p>
+                </div>
+            </div>
         </div>
 
-       </div>
-       
+        <h2 class="group_title">Academic projects</h2>
+        <div class="project_list">
+            <div class="civil_info">
+                <img src="assets/images/TIPE.jpg" alt="TIPE presentation">
+                <div>
+                    <h3>TIPE Presentation about food sustainability</h3>
+                    <p>For my TIPE project, I have decided to talk about a more energy friendly way to treat unprocecced food using electricity. This presentation included a simulation and an experiment of how the process worked.</p>
+                    <a href="TIPE SCEI.pdf">Click me for the TIPE presentation</a>
+                </div>
+            </div>
+        </div>
+
+        <p class="more_link">More of my code is on <a href="https://github.com/mrgun3r">GitHub</a>.</p>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="infoBox" id="page-skills">
+        <h1>Skills</h1>
+        <p>What I work with, based on the projects I have built :</p>
+
+        <div class="panel_grid">
+            <div class="panel">
+                <h2>Programming</h2>
+                <ul>
+                    <li>C</li>
+                    <li>Python</li>
+                    <li>JavaScript</li>
+                    <li>HTML &amp; CSS</li>
+                    <li>Arduino</li>
+                </ul>
+            </div>
+            <div class="panel">
+                <h2>Tools &amp; Libraries</h2>
+                <ul>
+                    <li>Pygame</li>
+                    <li>Git &amp; GitHub</li>
+                </ul>
+            </div>
+            <div class="panel">
+                <h2>What I Build</h2>
+                <ul>
+                    <li>Game engines and level editors</li>
+                    <li>Procedurally generated games</li>
+                    <li>Algorithm visualisations</li>
+                    <li>Arduino prototypes</li>
+                </ul>
+            </div>
+            <div class="panel">
+                <h2>Languages</h2>
+                <ul>
+                    <li>English</li>
+                    <li>French</li>
+                    <li>German (studying)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="infoBox" id="page-experience">
+        <h1>Experience</h1>
+
+        <h2 class="group_title">Education</h2>
+        <div class="panel panel_wide">
+            <h3>INP-ENSEEIHT</h3>
+            <p>I am currently studying Software Engineering at INP-ENSEEIHT</p>
+        </div>
+
+        <h2 class="group_title">Activities &amp; initiatives</h2>
+        <div class="project_list">
+            <div class="civil_info">
+                <img src="assets/images/Arduino.jpg" alt="Robotic Club Arduino project">
+                <div>
+                    <h3>Member of Robotic Club</h3>
+                    <p>As a member of the robotic club, We worked as a team to make arduino based projects such as a radar that can detect nearby obstacles.</p>
+                </div>
+            </div>
+            <div class="career_info">
+                <img src="interview.png" alt="MyJobGlasses interview">
+                <div>
+                    <h3>MyJobGlasses Interview</h3>
+                    <p>I have decided to interview a Software Engineer:</p>
+                    <p>"Taha is genuinely interested in programming and is already able to discuss technical points. He asks questions that show he's engaged with the problem. I think he's passionate and already has some initial ideas for exploring the world of software development. I wish you all the best!" - Jean-Marc</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="infoBox" id="page-contact">
+        <h1>Contact</h1>
+        <p>Want to talk about a project or an opportunity? You can reach me here :</p>
+
+        <div class="contact_list">
+            <a class="panel contact_row" href="mailto:xxxbaantartahaxxx@gmail.com">
+                <img src="assets/logo/email.png" alt="">
+                <span>xxxbaantartahaxxx@gmail.com</span>
+            </a>
+            <a class="panel contact_row" href="https://www.linkedin.com/in/taha-baantar">
+                <img src="assets/logo/linkedin-svgrepo-com.png" alt="">
+                <span>LinkedIn</span>
+            </a>
+            <a class="panel contact_row" href="https://github.com/mrgun3r">
+                <img src="assets/logo/github-mark.png" alt="">
+                <span>GitHub</span>
+            </a>
+            <a class="panel contact_row" href="https://www.youtube.com/@mrgunn3r904">
+                <img src="assets/logo/youtube.png" alt="">
+                <span>YouTube</span>
+            </a>
+        </div>
+
+        <div id="resumes" class="contact_resumes">
+            <a href="CV_English.pdf">📝 My Resume-English</a>
+            <a href="CV_French.pdf">📝 My Resume-French</a>
+        </div>
+    </section>
+
+</main>
+
+<div id="videoModal" class="video_modal" hidden role="dialog" aria-modal="true" aria-label="Game video">
+    <button class="video_close" aria-label="Close video">&#10005;</button>
+    <div class="video_frame">
+        <iframe id="videoFrame" title="Game video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
-    
-    <canvas id="canvas"></canvas>
-    
-</body>
+</div>
+
+<canvas id="canvas"></canvas>
+
 <script src="code.js"></script>
+</body>
 </html>
