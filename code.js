@@ -10,7 +10,7 @@ function getId(text){
 
 
 /* ---------- Tabs ---------- */
-const pages = ["home", "about", "projects", "skills", "experience", "contact"];
+const pages = ["home", "about", "projects", "skills", "experience", "contact", "blogs"];
 const tabButtons = document.querySelectorAll("#topSectionButtons button");
 const FADE_MS = 500;
 let currentPage = null;

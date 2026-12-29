@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Taha Baantar, software developer and INP-ENSEEIHT engineering student.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <div id="scrollable">
+        <p id="smallText">Published the 28/12/2026</p>
+        <h1>Collision Detection and Resolution</h1>
+        <p>In this blog, I would like to showcase multiple algorithms that can be used to detect whether two polygons are colliding or not.<br>
+        Collision detection is extremely prevelant in all of game developement as well as other fields however in this post I am going to be discussing mostly about this topic in the context of game developement and especially 2D game developement.
+        </p>
+        <h3>
+            0. Prerequisites
+        </h3>
+        <p>
+            For most of this post we will be dealing with a lot of Cartesian geometry and math functions that are essential to 2D game developement.
+        </p>
+
+        <h3> 1. AABB (Axis Aligned Bounding Box)
+        </h3>
+        <h4> 1.1. Collision Detection with AABB
+        </h4>
+        <p>
+            This is one of the most famous collision detections systems as it's a simple formula that allows us to check whether two axis aligned rectangles are overlapping <br>
+            This algorithm simply consists of checking if the rectangles are overlapping in X and the Y axis.<br>
+            <br>
+
+            (!) Keep in mind this only works for axis aligned rectangles,
+            meaning the edges of the rectangles are parallel to both axis.
+        </p>
+
+        <img src="../assets/blogs/DiagrammeAABBCollision.png">
+
+        <p>
+            First let's create our rectangles, we can store them in a struct or an object depending on your programming language. (I'm used to C/C++ so you will recognize alot of C/C++ syntax although this applies to every other language)
+        </p>
+
+       <pre class="language-c"><code class="language-c">struct Rectangle {
+        float x;
+        float y;
+        float width;
+        float height;
+    }</code></pre>
+
+        <p>
+            or
+        </p>
+        <pre class="language-c"><code class="language-c">struct Rectangle {
+        vec2 pos; // x and y
+        vec2 size; // width and height
+    }</code></pre>
+
+        <img src="../assets/blogs/rectFormat.png">
+        <p>
+            This isnt the only way to represent a rectangle, you can use four vertices 
+        </p>
+
+         <pre class="language-c"><code class="language-c">struct Rectangle {
+        vec2 topLeft;
+        vec2 topRight;
+        vec2 bottomLeft;
+        vec2 bottomRight;
+    }</code></pre>
+
+        <p>
+            Though in our case it's best to use the width and height to keep our rectangle axis aligned.
+        </p>
+
+        <p>
+            And now here comes the magical formula:
+        </p>
+
+
+<pre class="language-c"><code class="language-c">(Rect1.x+Rect1.width > Rect2.x && Rect2.x+Rect2.width > Rect1.x &&
+Rect1.y+Rect1.height > Rect2.y && Rect2.y+Rect2.height > Rect1.y);</code></pre>
+
+ <p>
+    This might seem difficult however it's pretty simple<br>
+    
+    In a 1D line, if we assume we have two lines with edges L1, R1 and L2, R2<br>
+    usually if there's not overlap we would have either L1 R1 L2 R2 || L2 R2 L1 R1<br>
+    and the whole idea to simply check if that is not the case by seeing if
+ </p>
+
+
+<pre class="language-c"><code class="language-c">bool overlap(L1,L2,R1,R2) 
+    {return R1 > L2 && R2 > L1;}</code></pre>
+<img src="../assets/blogs/1DOverlap.png">
+ 
+<p>
+    This allows us to the same with Y axis and thus knowing if two rectangles are overlapping.
+</p>
+
+<h4>
+    1.2. Collision Resolution
+</h4>
+
+<p>
+    In most cases once we know if two objects are colliding, we want to be able to resolve the colliding by snapping them back
+    to a normal state, where they are not colliding.
+</p>
+
+<img src="../assets/blogs/collisionResolution.png">
+
+<p>
+    The underlying problem in the collision response is figuring out the right direction of resolution, meaning in which direction should one of the rectangles move to resolve the collision<br><br>
+    One idea is to find the Minimum Translation Vector (MTV), The MTV is the smallest vector required to no longer have a collision after translating one of the rectangles.
+</p>
+
+<img src="../assets/blogs/collisionResponse.png">
+
+<p>
+    Looking the situation we have four possible translations to make to resolve the collision, however MTV chooses only the smallest vector, in this case it's the upwards vector pushing the rectangle to the top.<br>
+    Assuming red and green are structs of Rectangle, the overlaps are simply:
+</p>
+
+
+<pre class="language-c"><code class="language-c"> vec2 overlaps[] = {
+    (red.x+red.width - green.x)*vec2(-1,0)      // Push to the left
+    (green.x+green.width - red.x)*vec2(1,0)     // Push to the right
+    (red.y+red.height - green.y)*vec2(0,1)      // Push to the top
+    (green.y+green.height - red.y)*vec2(0,-1)   // Push to the bottom
+}
+// Find the minimum overlap
+vec2 mtv = min(overlaps);
+</code></pre>
+
+<p>
+    Keep in mind that this isnt the only way to resolve collision, You could push both rectangles where both are pushed half the overlap and that does resolve it.<br><br>
+    Or you could use a softer collision response where instead of locking in the position, you can iteratively resolve the rectangle and make it look more fluid.
+</p>
+
+<pre class="language-c"><code class="language-c">float stiffness = 0.2f;  // 0 to 1: higher is more rigid
+a.pos += mtv * stiffness;
+</code></pre>
+
+<p>
+    This should give a more spring like effect and make it less stiff.
+</p>
+<p>
+    Again, resolving a collision is very much application dependant so you can play with it however you want :D
+</p>
+
+<h3>
+    2. Separate Axis Theorem (SAT)
+</h3>
+<h4>
+    2.1 General Idea with SAT
+</h4>
+<p>
+    Now that we got AABB out of the way, we can start talking about the more general approach to collision detection, in fact we will conclude later on that AABB is just a simplified algorithm for AABB. So let's right into it. <br><br>
+    SAT or Separate Axis Theorem is a way to check if two **strictly convexe** polygons are overlapping if there's no hyperplane (or in the case of 2 dimensions, a line) that separates the two polygons.
+</p>
+<img src="../assets/blogs/SATCollision.png">
+
+<p>
+    One property of non colliding convexe polygons is that there's always a separating line that is parallel to one of the edges 
+</p>
+<img src="../assets/blogs/parallelSATLines.png">
+
+<p>
+    This property helps significantly in calculating each case by going through every single edge in both of the polygons. <br><br>
+    However one question remains is how we can verify if a line actually separates the two polygons ?
+</p>
+<h4>
+    2.2 Configure the polygons and verifying if a line is separating
+</h4>
+<p>
+    Our goal is finding the SA (The Separating Axis), but before that let's define our polygons.
+</p>
+
+<pre class="language-c"><code class="language-c">struct Polygon {
+    vec2* vertices; // A list of vertices
+}
+</code></pre>
+
+<p>
+    Now the goal is to find the Separating Axis, Before extracting the line that's parallel to the edge, lets assume a case we have found a separating line and what we can do is take the normal of that line and project every single point on that normal line:
+</p>
+<img src="../assets/blogs/SATProjection.png">
+
+<p>
+    Ha! We now have an axis that describes directly if the polygons are overlapping, similarly to AABB, instead now we have non aligned axis.
+    And the normal that we extracted is simply the normal of the edge of the polygon we selected to check.
+    <br><br>
+    To figure out how the overlapping works here, all you need to do its find the min and max of the projected value for both polygons, that'll be your L1 and R1 and L2 and R2. You can then compare.
+</p>
+<p>
+    So all we need to do is:<br><br>
+     - Loop through every edge of both polygon<br>
+     - Extract the normal of each edge<br>
+     - Check whether the projected points are overlapping<br>
+     -- If they are not, No Collision! Else, we continue.<br>
+     - If we reached the end with no stoppage, it means they are colliding!
+</p>
+<h4>
+    2.3 Code
+</h4>
+<p>
+    Here is just a simple snippet on how go through every edge on one polygon and find the correct separating axis.<br>
+    This code is not usable, consider it pseudocode. 
+</p>
+<pre class="language-c"><code class="language-c">struct Polygon poly1;
+struct Polygon poly2;
+for (int i = 0;i &lt; poly1.vertices.size(); i++) {
+    vec2 normal = normal(polygon.vertices[i],polygon.vertices[i+1 % polygon.vertices.size()]);
+    float projectedValuesPoly1[] = project(poly1,normal);
+    float projectedValuesPoly2[] = project(poly2,normal);
+
+    // It would be silly to have a polygon with one vertex
+    assert(projectedValuesPoly1.size() >= 2)
+    assert(projectedValuesPoly2.size() >= 2)
+    float poly1Min = min(projectedValuesPoly1);
+    float poly1Max = max(projectedValuesPoly1);
+    float poly2Min = min(projectedValuesPoly2);
+    float poly2Max = max(projectedValuesPoly2);
+
+    if (!overlap(poly1Min,poly2Min,poly1Max,poly2Max)) {
+        // Collision !
+    }
+}
+// Fallback, No Collision!
+</code></pre>
+<p>
+    I have not defined all the functions used here.<br><br>
+    - project(struct Polygon,vec2) here is used to project every vector on a the normal axis and returns a list of all the values.<br>
+    - normal(vec2,vec2) simply the normal vector defined by the two vertices.<br><br>
+    By the way when defining the normal, Please remember the oriention of the normal (whether it's a 90 degree clockwise rotation or a counterclockwise), this will be very important for collision resolution as we will need it to define out MTV.
+</p>
+<p>
+    We only went with the edges of one of the polygons, we are required to go through both, however all you need is to create a function that calls 
+    for both the polygons.
+</p>
+
+<h4>
+    2.4 Collision Resolution with SAT
+</h4>
+<p>
+    Similarly to AABB, We will be using MTV (Minimum Translation Vector), and in fact, It's actually the same principle as in AABB.
+</p>
+<img src="../assets/blogs/SATCollisionResponse.png">
+
+<p>
+    Here's the example of two triangles that are colliding, In order to find the MTV, what we can do is sort through all the overlaps in every normal we went through and take the minimum vector.<br>
+    Normally we have 6 translations for the red triangle that resolves this collision, however i have only shown the ones that are apparent and the smallest one.<br><br>
+    One thing to keep in mind is the direction of the normal to not get translation incorrectly, instead of pushing the triangle away from the other one, you might accidently pull into it. 
+</p>
+
+</div>
+      
+<canvas id="canvas"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+<script src="code.js"></script>
+</body>
+</html>

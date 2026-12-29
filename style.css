@@ -21,6 +21,43 @@ h1,h2{
     margin-bottom:0%;
 }
 
+#page-blogs .blog-post {
+        display: grid;
+        grid-template-columns: minmax(10rem, 1fr) 2fr auto;
+        align-items: center;
+        gap: 1.5rem;
+        margin-top: 1rem;
+        padding: 1.25rem 1.5rem;
+        background: rgba(128, 128, 128, 0.18);
+        border-radius: 16px;
+        text-align: left;
+    }
+
+    #page-blogs .blog-title,
+    #page-blogs .blog-description {
+        margin: 0;
+    }
+
+    #page-blogs .blog-title {
+        font-size: 1.25rem;
+    }
+
+    #page-blogs .blog-read {
+        padding: 1rem 2.5rem;
+        border: 2px solid currentColor;
+        border-radius: 12px;
+        color: inherit;
+        font-size: 1.25rem;
+        font-weight: 700;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    #page-blogs .blog-read:hover,
+    #page-blogs .blog-read:focus-visible {
+        background: rgba(128, 128, 128, 0.35);
+    }
+
 /* ---------- Top bar ---------- */
 #topSection{
     color:white;

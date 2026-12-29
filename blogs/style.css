@@ -1,0 +1,91 @@
+:root{
+    --underline-var:0%;
+}
+html {
+    width: 100%; height: 100%;
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    display:flex;
+    flex-direction: column;
+    background-color: transparent;
+    font-family: "Quicksand", sans-serif;
+    font-weight: 500;
+    font-size: larger;
+    font-style: normal;
+    width: 100%;
+    min-height: 100%;
+
+}
+h1,h2{
+    margin-bottom:0%;
+}
+#scrollable {
+    flex-direction: column;
+    justify-content: flex-start;  /* start at the top */
+    width: 100%;
+    min-height: 100vh;
+    padding:5%;
+    margin-bottom: 10%;
+
+    box-sizing: border-box;  
+    color: aliceblue;
+}
+.code-block {
+    font-family: Consolas, "Courier New", monospace;
+    background: rgba(128, 128, 128, 0.2);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: left;    /* overrides the centred text */
+    overflow-x: auto;    /* long lines scroll inside the box */
+    width: 100%;
+    box-sizing: border-box;
+}
+.code-block code {
+    font-family: inherit;
+}
+#smallText {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: small;
+}
+img{
+    padding-left:10%;
+    max-width: 70rem;
+    min-width: 20rem;
+    
+    border-radius: 1%;
+    border-color: antiquewhite;
+}
+
+
+button{
+    background-color:transparent;
+    color:white;
+    border:none;
+    font-family: inherit;
+}
+
+button:hover{
+    --underline-var: 100%;
+    color:rgb(199, 199, 199);
+}
+
+a,button{
+    cursor: pointer;
+}
+
+
+
+
+
+/* ---------- Background ---------- */
+#canvas{
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100vw;
+    height: 100vh;
+}
+
